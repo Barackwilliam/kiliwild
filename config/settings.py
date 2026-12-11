@@ -41,7 +41,8 @@ def env_list(name, default=""):
     return [x.strip() for x in env(name, default).split(",") if x.strip()]
 
 
-DEBUG = env_bool("DJANGO_DEBUG", False)
+# DEBUG = env_bool("DJANGO_DEBUG", False)
+DEBUG = True
 SECRET_KEY = env("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
     if not DEBUG:
