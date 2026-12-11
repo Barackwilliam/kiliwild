@@ -97,7 +97,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (haiko kwenye git) au Envir
 - Picha za WhatsApp zimekuzwa kwa AI (EDSR x2) nje ya site, kwa sababu picha asili hazijapatikana.
 - Lugha ya UI ni Kiingereza (wageni wa kimataifa), na lafudhi za Kiswahili (Karibu, Twende, majina ya wanyama).
 - Animations zote zinazimwa kwa `prefers-reduced-motion`.
-- Admin ni django-unfold (menu kwenye `UNFOLD` ya settings.py) yenye rangi/fonts za Kili Wild, ili mteja ahariri kwa urahisi.
+- Admin ni django-unfold (menu kwenye `UNFOLD` ya settings.py) yenye rangi/fonts za Kili Wild, ili mteja ahariri kwa urahisi. Render ni Python 3.12: unfold imefungwa kwenye 0.110.1 (0.111+ inahitaji Python 3.13).
 
 ## 📐 Conventions
 - **Naming:** snake_case (Python), kebab-case/BEM-fupi kwa CSS classes (mfano `sw-card`, `xh-exp`), `data-*` attributes kwa JS hooks
