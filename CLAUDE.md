@@ -43,7 +43,7 @@ Website ya **Kili Wild Adventure**, kampuni ya utalii ya Moshi & Arusha (mwanzil
 - **Backend:** Django 5.2 (app moja: `tours`)
 - **Database:** Supabase Postgres (`DATABASE_URL`); SQLite ikiwa haipo (kwa local)
 - **Picha (media):** Supabase Storage bucket ya umma, kupitia S3 API (`django-storages` + `boto3`); `media/` ya local ikiwa keys hazipo
-- **Auth:** Django admin tu (`/admin/`), hakuna akaunti za wageni
+- **Auth:** Django admin tu (`/admin/`, theme ya `django-unfold` yenye design ya Kili Wild), hakuna akaunti za wageni
 - **Hosting / Deploy:** Render (`build.sh`, `gunicorn config.wsgi`), static kupitia WhiteNoise
 - **Huduma za nje:** WhatsApp (`wa.me` links), Supabase, Google Fonts. Hakuna malipo mtandaoni.
 
@@ -58,8 +58,9 @@ tours/signals.py        # inafuta page cache kila kitu kikibadilishwa kwenye adm
 tours/management/commands/seed_kiliwild.py   # kupakia data na picha
 tours/context_processors.py                  # WhatsApp link, menu, mawasiliano kwa templates zote
 templates/base.html     # header, sidebar ya simu (drawer), footer, schema.org
+templates/admin/        # login.html (login maalum), index.html (dashboard); data: dashboard_callback kwenye tours/admin.py
 templates/tours/        # kurasa + partials: _hero_*.html (hero ya kila ukurasa), _cta.html (alfajiri), _summit, _wild, _map
-static/                 # css/site.css, js/site.js, img/ (slides, zones, wild, map, why, logo, favicon)
+static/                 # css/site.css, css/admin.css (sura ya admin), js/site.js, img/ (slides, zones, wild, map, why, logo, favicon)
 seed_photos/            # picha 82 za mteja (zimeboreshwa kwa AI); chanzo cha picha za DB
 ```
 
@@ -96,6 +97,7 @@ Majina tu, bila values. Values zinakaa kwenye `.env` (haiko kwenye git) au Envir
 - Picha za WhatsApp zimekuzwa kwa AI (EDSR x2) nje ya site, kwa sababu picha asili hazijapatikana.
 - Lugha ya UI ni Kiingereza (wageni wa kimataifa), na lafudhi za Kiswahili (Karibu, Twende, majina ya wanyama).
 - Animations zote zinazimwa kwa `prefers-reduced-motion`.
+- Admin ni django-unfold (menu kwenye `UNFOLD` ya settings.py) yenye rangi/fonts za Kili Wild, ili mteja ahariri kwa urahisi.
 
 ## 📐 Conventions
 - **Naming:** snake_case (Python), kebab-case/BEM-fupi kwa CSS classes (mfano `sw-card`, `xh-exp`), `data-*` attributes kwa JS hooks
@@ -111,6 +113,7 @@ Imekamilika:
 - Packages 12 zenye bei za makundi, itinerary yenye mwinuko/umbali/masaa, graph ya mwinuko, FAQ, booking ya WhatsApp yenye makadirio ya bei
 - Home: hero ya kadi za kuteleza, safari ya kileleni (summit story), wanyama, ramani inayoongea, marquee, postcards
 - Sidebar ya simu, header ya uwazi, animations, cache, schema.org, Instagram/Facebook
+- Admin mpya: login yenye picha, dashboard (takwimu, tiles za vitendo, packages/destinations), sidebar ya makundi, kuhariri kwa tabs
 - Mawasiliano: WhatsApp/simu 0750 910 158, email info@jamiitek.com
 - Picha 82 zimeboreshwa (AI + rangi) ndani ya `seed_photos/` na `static/img/`
 
@@ -128,4 +131,4 @@ Inaendelea:
 3. Kupata kutoka kwa mteja: bei ya Rongai, itinerary halisi, packages za Day Trips, picha asili (kama "Document" au Google Drive)
 4. Kuongeza ukurasa/packages za Day Trips (category ipo, imefichwa hadi package ya kwanza iongezwe)
 
-Ilisasishwa mwisho: 2026-12-09
+Ilisasishwa mwisho: 2026-12-11
