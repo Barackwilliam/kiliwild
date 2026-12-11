@@ -192,8 +192,26 @@ from django.templatetags.static import static  # noqa: E402
 from django.urls import reverse_lazy  # noqa: E402
 
 
-def _nav(title, icon, model):
-    return {"title": title, "icon": icon, "link": reverse_lazy(f"admin:tours_{model}_changelist")}
+_FILTERS = ("category__exact", "is_active__exact")
+
+
+def _nav(title, icon, model, query=""):
+    """Sidebar link; with `query` it is a filtered list, active only when that filter is on."""
+    url = reverse_lazy(f"admin:tours_{model}_changelist")
+    want = dict(p.split("=") for p in query.lstrip("?").split("&")) if query else {}
+
+    def active(request):
+        if not request.path.startswith(str(url)) or request.path.endswith("/add/"):
+            return False
+        return {k: request.GET[k] for k in _FILTERS if k in request.GET} == want
+
+    return {"title": title, "icon": icon, "active": active,
+            "link": (lambda request: f"{url}{query}") if query else url}
+
+
+def _add(title, icon, model):
+    url = reverse_lazy(f"admin:tours_{model}_add")
+    return {"title": title, "icon": icon, "link": url, "active": lambda request: request.path == str(url)}
 
 
 UNFOLD = {
@@ -205,6 +223,7 @@ UNFOLD = {
     "SITE_FAVICONS": [{"rel": "icon", "type": "image/png", "href": lambda request: static("img/favicon.png")}],
     "SHOW_VIEW_ON_SITE": True,
     "STYLES": [lambda request: static("css/admin.css")],
+    "SCRIPTS": [lambda request: static("js/admin.js")],
     "DASHBOARD_CALLBACK": "tours.admin.dashboard_callback",
     "BORDER_RADIUS": "8px",
     "COLORS": {
@@ -221,17 +240,31 @@ UNFOLD = {
         "navigation": [
             {"title": "Overview", "items": [
                 {"title": "Dashboard", "icon": "space_dashboard", "link": reverse_lazy("admin:index")},
+                {"title": "View website", "icon": "open_in_new", "link": "/", "active": False},
             ]},
-            {"title": "Trips", "separator": True, "items": [
-                _nav("Packages & prices", "landscape", "package"),
+            {"title": "Quick add", "separator": True, "items": [
+                _add("New package", "add_location_alt", "package"),
+                _add("New destination", "add_road", "destination"),
+                _add("New FAQ", "contact_support", "faq"),
+                _add("Upload a photo", "add_photo_alternate", "galleryphoto"),
+            ]},
+            {"title": "Packages", "separator": True, "items": [
+                _nav("All packages & prices", "landscape", "package"),
+                _nav("Kilimanjaro", "terrain", "package", "?category__exact=kilimanjaro"),
+                _nav("Mount Meru", "volcano", "package", "?category__exact=mount-meru"),
+                _nav("Safaris", "pets", "package", "?category__exact=safari"),
+                _nav("Combo offers", "join_inner", "package", "?category__exact=combo"),
+                _nav("Hidden packages", "visibility_off", "package", "?is_active__exact=0"),
+            ]},
+            {"title": "Website content", "separator": True, "items": [
                 _nav("Destinations", "map", "destination"),
                 _nav("FAQs", "help", "faq"),
-            ]},
-            {"title": "Photos", "separator": True, "items": [
                 _nav("Gallery", "photo_library", "galleryphoto"),
             ]},
             {"title": "Account", "separator": True, "items": [
                 {"title": "Users", "icon": "group", "link": reverse_lazy("admin:auth_user_changelist")},
+                {"title": "Groups & permissions", "icon": "admin_panel_settings", "link": reverse_lazy("admin:auth_group_changelist")},
+                {"title": "Change password", "icon": "key", "link": reverse_lazy("admin:password_change")},
             ]},
         ],
     },

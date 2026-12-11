@@ -60,7 +60,7 @@ tours/context_processors.py                  # WhatsApp link, menu, mawasiliano 
 templates/base.html     # header, sidebar ya simu (drawer), footer, schema.org
 templates/admin/        # login.html (login maalum), index.html (dashboard); data: dashboard_callback kwenye tours/admin.py
 templates/tours/        # kurasa + partials: _hero_*.html (hero ya kila ukurasa), _cta.html (alfajiri), _summit, _wild, _map
-static/                 # css/site.css, css/admin.css (sura ya admin), js/site.js, img/ (slides, zones, wild, map, why, logo, favicon)
+static/                 # css/site.css, css/admin.css (sura ya admin), js/site.js, js/admin.js (bottom bar ya admin kwenye simu), img/ (slides, zones, wild, map, why, logo, favicon)
 seed_photos/            # picha 82 za mteja (zimeboreshwa kwa AI); chanzo cha picha za DB
 ```
 
